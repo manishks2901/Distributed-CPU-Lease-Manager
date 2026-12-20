@@ -1,9 +1,10 @@
-# DeviceBroker
+# Distributed CPU Lease Manager
 
-DeviceBroker lets independently authenticated users lease CPU slices from
-machines they do not administer. Anyone can install and operate a broker on
-macOS or Linux. Each broker stores policy and lease state locally, and lenders
-run approved jobs on their own machines.
+The Python package and command line entry point are named `devicebroker`. The
+project lets independently authenticated users lease CPU slices from machines
+they do not administer. Anyone can install and operate a broker on macOS or
+Linux. Each broker stores policy and lease state locally, and lenders run
+approved jobs on their own machines.
 
 | Role     | Runs on                        | Responsibility                                                                                                          |
 | -------- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
@@ -18,7 +19,7 @@ workers to their assigned logical CPUs. macOS lenders use logical reservations.
 
 | I want to…                                          | Start here                                                                                                                                                                                                                  |
 | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Install or try DeviceBroker                         | [Install with Python](#install-with-python) · [Open the operator console](#open-the-operator-console)                                                                                                                       |
+| Install or try the project                          | [Install with Python](#install-with-python) · [Open the operator console](#open-the-operator-console)                                                                                                                       |
 | Operate a broker, lend CPUs, or submit work         | [Install and run your own broker](#install-and-run-your-own-broker)                                                                                                                                                         |
 | Understand how work and results move                | [Deployment at a glance](#deployment-at-a-glance) · [Distributed execution](#distributed-execution)                                                                                                                         |
 | See how leases are granted and released             | [Lease lifecycle](#lease-lifecycle) · [Resource contention](#one-cpu-lender-independent-borrowers)                                                                                                                          |
@@ -33,7 +34,7 @@ isolated environment:
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install 'devicebroker @ git+https://github.com/abhyudaymishr/DeviceBroker.git'
+python -m pip install 'devicebroker @ git+https://github.com/manishks2901/Distributed-CPU-Lease-Manager.git'
 devicebroker --help
 ```
 
@@ -90,7 +91,7 @@ optional for publishing the operator dashboard.
 
 ```mermaid
 flowchart TB
-    Install["Install DeviceBroker"] --> Inventory["Broker operator defines inventory and grants"]
+    Install["Install the CPU lease manager"] --> Inventory["Broker operator defines inventory and grants"]
     Inventory --> Init["Initialize the broker database"]
     Install --> Keys["Each peer generates its own SSH key pair"]
     Keys --> Enroll["Broker operator enrolls each public key"]
@@ -193,7 +194,7 @@ On the first visit, the dashboard opens a short walkthrough of the overview, inv
 
 The default session discovers the local machine's available logical CPUs and opens an empty, temporary broker. Choose **Request lease** and **One slice · local-cpus** to use it. The lender refreshes its inventory after each worker sweep and starts additional worker lanes as independent tasks become runnable. Linux workers bind to their assigned CPU. macOS workers use logical reservations.
 
-For the separate guided example, run `./Open-Console.command --demo`. This example uses a disposable database and two local lender adapters. Alice and Bob each hold an independent East slice. A shared Lab task holds a two-lender bundle and another task is queued behind it. The sample slices are logical reservations. **DeviceBroker-Preview.html** opens a browsable snapshot without building the application.
+For the separate guided example, run `./Open-Console.command --demo`. This example uses a disposable database and two local lender adapters. Alice and Bob each hold an independent East slice. A shared Lab task holds a two-lender bundle and another task is queued behind it. The sample slices are logical reservations. **Distributed-CPU-Lease-Manager-Preview.html** opens a browsable snapshot without building the application.
 
 1. Open **feature-extract** from the lease ledger. Choose **Run kernel**, keep the example vectors, then run the dot product.
 2. Once all stages show **done**, choose **Seal lease**. The owner acknowledges the drain before the broker publishes the result.
@@ -231,7 +232,7 @@ inventory and lease actions.
 
 On the broker machine, use the database that the lender adapters already poll.
 Replace the example database path, actor and DNS name with your own. From the
-DeviceBroker directory run:
+project directory run:
 
 ```sh
 ./Open-Console.command --db /path/to/broker.db --actor Alice --public-origin https://broker.example.org
@@ -307,7 +308,7 @@ Run `make test-web` to build and test the browser demo locally. It uses the C++ 
 
 ## Build and run
 
-From the extracted DeviceBroker directory on macOS or Linux, install a C++17 compiler, Make, and SQLite 3 development headers and library. The graphical console, demonstrations and integration suite use Python 3. The remote transport also uses OpenSSH.
+From the project directory on macOS or Linux, install a C++17 compiler, Make, and SQLite 3 development headers and library. The graphical console, demonstrations and integration suite use Python 3. The remote transport also uses OpenSSH.
 
 ```sh
 make
