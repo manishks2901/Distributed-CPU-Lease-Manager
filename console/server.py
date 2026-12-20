@@ -1,4 +1,4 @@
-"""Local trusted-operator interface to DeviceBroker. Python standard library only."""
+"""Local trusted-operator interface to Distributed CPU Lease Manager. Python standard library only."""
 import argparse
 import base64
 from contextlib import closing
@@ -320,7 +320,7 @@ def main():
         with ConsoleServer(("127.0.0.1", port), handler(broker, token, args.public_origin)) as http:
             origin = args.public_origin or f"http://127.0.0.1:{http.server_port}"
             url = f"{origin}/#access={token}"
-            print("DeviceBroker console at", url, flush=True)
+            print("Distributed CPU Lease Manager console at", url, flush=True)
             thread = None
             if lender:
                 thread = threading.Thread(target=lender.serve, args=(stop, lambda e: setattr(broker, "owner_error", e)), daemon=True)

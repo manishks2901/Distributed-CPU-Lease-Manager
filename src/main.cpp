@@ -1,7 +1,7 @@
 #include "borrow.hpp"
 #include <sys/stat.h>
 
-const char *help = R"(DeviceBroker | transactional device borrowing
+const char *help = R"(Distributed CPU Lease Manager | transactional CPU leasing
   borrow init DB INVENTORY
   borrow gateway DB user/NAME     read one borrower command from stdin
   borrow gateway DB owner/NAME    read one trusted adapter command from stdin

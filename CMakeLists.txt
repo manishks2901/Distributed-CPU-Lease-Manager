@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.15)
-project(DeviceBroker LANGUAGES CXX)
+project("Distributed CPU Lease Manager" LANGUAGES CXX)
 
 if(NOT CMAKE_SYSTEM_NAME MATCHES "^(Darwin|Linux)$")
-  message(FATAL_ERROR "DeviceBroker supports macOS and Linux.")
+  message(FATAL_ERROR "Distributed CPU Lease Manager supports macOS and Linux.")
 endif()
 
 find_package(SQLite3 REQUIRED)

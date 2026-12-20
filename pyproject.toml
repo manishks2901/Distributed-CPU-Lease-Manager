@@ -5,7 +5,7 @@ build-backend = "scikit_build_core.build"
 [project]
 name = "devicebroker"
 version = "0.1.0"
-description = "Self-hosted CPU leasing across independent borrowers and lenders"
+description = "Distributed CPU Lease Manager for independent borrowers and lenders"
 readme = "README.md"
 requires-python = ">=3.9"
 classifiers = [
@@ -21,8 +21,8 @@ classifiers = [
 devicebroker = "devicebroker.cli:main"
 
 [project.urls]
-Repository = "https://github.com/abhyudaymishr/DeviceBroker"
-Issues = "https://github.com/abhyudaymishr/DeviceBroker/issues"
+Repository = "https://github.com/manishks2901/Distributed-CPU-Lease-Manager"
+Issues = "https://github.com/manishks2901/Distributed-CPU-Lease-Manager/issues"
 
 [tool.scikit-build]
 wheel.packages = []

@@ -1,4 +1,4 @@
-"""Installable role commands for a self-hosted DeviceBroker network."""
+"""Installable role commands for a Distributed CPU Lease Manager network."""
 import argparse
 import base64
 import binascii
@@ -123,7 +123,7 @@ def main():
     except subprocess.CalledProcessError as error:
         return error.returncode
     except (OSError, ValueError) as error:
-        print(f"devicebroker: {error}", file=sys.stderr)
+        print(f"Distributed CPU Lease Manager: {error}", file=sys.stderr)
         return 1
     return 0
 
